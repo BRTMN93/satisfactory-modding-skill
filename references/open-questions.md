@@ -12,7 +12,7 @@ Part of the `satisfactory-modding` skill. Markers: no marker = verified in pract
 - Why an RCO needs an artificial replicated property (known only from a comment in SML).
 - Whether the `mBuildableAdded/Removed` delegates fire on clients and for lightweight buildables. Partly answered: `mBuildableRemovedDelegate` fires for buildables dismantled from code (`domains/railroad/game-class-notes.md`, "From game-classes.md (Buildings: actors and lightweight)").
 - **[source]** Verbose log levels in Shipping and changing verbosity on the fly: the docs (Logging) give `Engine.ini` `[Core.Log]` and the `-LogCmds` argument, and the engine reads both (`<UE-CSS>/Engine/Source/Runtime/Core/Private/Logging/LogSuppressionInterface.cpp:492-560`). Still untried in Shipping. (2026-10-24, game 513885, SML 3.12.0, docs.ficsit.app)
-- Unreal Insights, `stat` and profiling: not used.
+- Unreal Insights, `stat` and profiling: not used. The shipping game exe has no Unreal Insights trace (`references/debug-logs-crashes.md`, "Running, logs, crashes, measurements").
 - The engine assert `vLevel < NumMips` (VirtualTextureBuiltData.cpp) on the third load in a row: considered an engine bug, no proof.
 - Raising the map zoom limit from a mod (the logic is in the `Widget_Map` Blueprint): not tried.
 

@@ -39,6 +39,7 @@ Alpakit in the editor is only a wrapper around RunUAT `PackagePlugin`. Calling i
   - during the cook and in the game: `LogAssetManager: Warning: Invalid Primary Asset Type FGGameFeatureData:<Mod>: ChangeBundleStateForPrimaryAssets failed to find NameData`,
   - in the game: `LogPluginManager: Warning: Cannot mount plugin localization for '<Mod>' as the plugin isn't explicitly loaded`.
 - To follow the log, use the expression `error C[0-9]+|error LNK|fatal error|Result: (Succeeded|Failed)|BUILD (SUCCESSFUL|FAILED)`. First filter out the huge `[Adaptive Build] Excluded from … unity file` lines.
+- The log that `RunUAT PackagePlugin` writes with `-LogFile`/redirected output can be UTF-16 LE. A plain `grep "error C"` then finds nothing while the build failed (`BUILD FAILED`, exit code 6). Decode first (`iconv -f UTF-16LE -t UTF-8` or Python `decode('utf-16-le')`). Check the packaging exit code before a test series, or the series runs the previous installed build and reports its PASS. (2026-11-23, UE 5.6.1-CSS)
 
 ## Package contents and cook errors
 

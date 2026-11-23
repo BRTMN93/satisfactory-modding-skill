@@ -22,6 +22,7 @@ Contents: Running, logs, crashes, measurements; Diagnosing errors from the log; 
 - `LogLoad: Took N seconds to LoadMap(...)`
 - `LogGame: World Serialization (save|load): N seconds`
 - `LogPakFile: Mounted Pak file ...`
+- The shipping game exe has no Unreal Insights trace: the strings `tracefile`, `tracehost`, `Trace.Start` and `CpuProfilerTrace` are absent from `FactoryGameSteam-Win64-Shipping.exe` (ASCII and UTF-16 searched), so `-trace=cpu -tracefile=` cannot profile a hitch. What works instead: split the long frame yourself. `FCoreDelegates::OnBeginFrame`/`OnEndFrame`, `FWorldDelegates::OnWorldTickStart`/`OnWorldPreActorTick`/`OnWorldPostActorTick` and `FCoreUObjectDelegates::GetPreGarbageCollectDelegate`/`GetPostGarbageCollect` give the phases and the GC time. One `FTickFunction` per tick group (`TickGroup = EndTickGroup = TG_x`, `bHighPriority`, `RegisterTickFunction(World->PersistentLevel)`, heap-allocated and never deleted) stamps the start of each group. A wait for the physics step shows as a long span from `TG_DuringPhysics` to `TG_EndPhysics`. Log it only for frames over 100 ms. Measured: a 5.5 s frame came out as `3:5531.9` (DuringPhysics to EndPhysics), GC 0.0. (2026-11-23, game 520140, SML 3.12.1)
 
 ## Diagnosing errors from the log
 
