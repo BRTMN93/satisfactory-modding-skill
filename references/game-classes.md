@@ -57,6 +57,7 @@ This is the most important thing to remember.
 - Location: `%LOCALAPPDATA%\FactoryGame\Saved\SaveGames\<SteamID64>\*.sav`. The same directory holds `blueprints\` and `ServerManager_V2.sav`.
 - Autosaves cycle through three slots: `<session>_autosave_0..2`.
 - A large factory is about 8 MB of file, because the save is compressed.
+- **A save made from code captures the world at the end of the frame it was asked in.** A test step called `UFGSaveSession::Get(World)->SaveGame(...)` while a server job built one building per frame: 12 buildings stood when the call was made, and the loaded save held 13 (the job's tick in the same frame built one more before the save ran). A job that spreads changes over frames stays save-safe only if every frame leaves the world consistent on its own: take an item's cost in the same frame as the building it pays for, move items out of a building in the same frame they land in a crate. Paying everything up front and building over many frames loses the cost of the unbuilt part when a save (an autosave too) lands mid-job and that save is loaded. Evidence: `<scenario>` log, "saving ... with 12 of 25 copies built" and after the load "13 of 25 copies stand", sources plus the cost of the standing copies equal to the count before, to the item. (2026-11-25, game 520140, SML 3.12.1)
 
 ### Player and game state
 - `AFGPlayerController`: `GetRemoteCallObjectOfClass`, `GetControlledCharacter`. Local player: `UFGBlueprintFunctionLibrary::GetLocalPlayerController`.
