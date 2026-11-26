@@ -1,6 +1,6 @@
-// Claude Code hooks that turn two rules of this skill into barriers (references/learning.md, section 6).
+// Claude Code hooks that turn rules of this skill into barriers (references/learning.md, section 6).
 //   node skill-hooks.cjs guard  - PreToolUse: a working chat may write only learned/ and local/ in this skill's folder
-//   node skill-hooks.cjs stop   - Stop: a chat that wrote to learned/ hands the inbox to folding before it closes
+//   node skill-hooks.cjs stop   - Stop: a chat that started a test run has a watcher sub-agent; a chat that wrote to learned/ hands the inbox to folding
 // A session whose working folder is this skill (the folding chat) is exempt. Any other folding session creates local/folding.lock first and deletes it at the end; a lock older than 6 h counts as absent.
 const fs = require('fs');
 const path = require('path');
@@ -47,10 +47,43 @@ function deny(msg) {
   process.exit(2);
 }
 
+// A test run started without a watcher sub-agent (references/test-automation.md, "Watchers and run length").
+// local/test-run-pattern.txt holds a regex of the commands that start a run; without the file this check is off.
+const WATCH_MARK = 'Watcher barrier:';
+function unwatchedRun(lines) {
+  let pattern;
+  try { pattern = new RegExp(fs.readFileSync(path.join(root, 'local', 'test-run-pattern.txt'), 'utf8').trim() || '(?!)', 'i'); } catch { return false; }
+  let run = -1, prevRun = -1, watch = -1, told = -1, n = 0;
+  for (const line of lines) {
+    n++;
+    if (!line.includes('tool_use')) {
+      if (line.includes(WATCH_MARK) && !line.includes('tool_result')) told = n;
+      continue;
+    }
+    let content;
+    try { content = JSON.parse(line).message?.content; } catch { continue; }
+    if (!Array.isArray(content)) continue;
+    for (const c of content) {
+      if (c.type !== 'tool_use') continue;
+      const inp = c.input || {};
+      if (pattern.test(inp.command || '')) { prevRun = run; run = n; }
+      if ((c.name === 'Agent' || c.name === 'Task') && /watch/i.test(JSON.stringify(inp))) watch = n;
+      if (c.name === 'SendMessage' && /watch/i.test(inp.to || '')) watch = n;
+    }
+  }
+  // a watcher counts when it came after the run before the last one, so it may be started in the same turn just ahead of the run
+  return run >= 0 && watch <= prevRun && told <= run;
+}
+
 function stop(e) {
-  if (e.stop_hook_active || folding() || inside(e.cwd) || !e.transcript_path) return;
+  if (e.stop_hook_active || !e.transcript_path) return;
   let wrote = false, sent = false, lines;
   try { lines = fs.readFileSync(e.transcript_path, 'utf8').split('\n'); } catch { return; }
+  if (unwatchedRun(lines)) {
+    process.stdout.write(JSON.stringify({ decision: 'block', reason: WATCH_MARK + ' this chat started a test run and no watcher sub-agent. Start the watchers the run\'s expected length asks for (references/test-automation.md, "Watchers and run length"; prompts in scripts/watcher-prompt.md); a background script is not a watcher. A run under 1 minute or already over needs none: say so and close.' }));
+    return;
+  }
+  if (folding() || inside(e.cwd)) return;
   for (const line of lines) {
     if (!line.includes('tool_use')) continue;
     let content;
