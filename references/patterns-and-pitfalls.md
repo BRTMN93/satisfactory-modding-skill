@@ -25,6 +25,7 @@ Contents: Patterns and pitfalls (lessons from real bugs); Crashes and untrusted 
    - Never key state by a PlayerController sent by the client.
 7. **There are no exceptions in UE.** `std::stoul` on a corrupted value kills the game. Use `LexFromString`, `ParseIntoArray`, `IsNumeric`, `FCString::Strtoui64`.
 8. **Network data is untrusted.** Check counters (`if (Num < 0 || Num > Limit) Ar.SetError();`), stop after `Ar.IsError()`, and in `NetSerialize` set `bOutSuccess = !Ar.IsError()`.
+   - `FMath::Abs(MIN_int32)` stays negative (`-A` overflows; with MSVC the result is `MIN_int32` again), so a range check of a number from the network written as `FMath::Abs(Value) <= Max` lets `MIN_int32` through. Write `Value >= -Max && Value <= Max`. Seen in a server RPC's validation: the count then reached a loop that tried to add 2^31 array elements in one frame. A test request with `MIN_int32` is rejected after the change (log line of the rejection). (2026-11-26, game 520140, SML 3.12.1)
 9. **Uninitialized fields.** Initialize them in the class declaration.
 
 ## Indexes, caches and measuring
