@@ -75,6 +75,13 @@ function unwatchedRun(lines) {
   return run >= 0 && watch <= prevRun && told <= run;
 }
 
+// An inbox entry that waits for folding: a bullet outside "## Rule violations", whose entries stay there (references/learning.md, section 6).
+function waiting() {
+  const dir = path.join(root, 'learned');
+  return fs.readdirSync(dir).filter(f => f.endsWith('.md')).some(f =>
+    fs.readFileSync(path.join(dir, f), 'utf8').split(/^## /m).some(s => !s.startsWith('Rule violations') && /^- /m.test(s)));
+}
+
 function stop(e) {
   if (e.stop_hook_active || !e.transcript_path) return;
   let wrote = false, sent = false, lines;
@@ -105,7 +112,7 @@ function stop(e) {
   let pending = '';
   try { pending = execFileSync('git', ['-C', root, 'status', '--porcelain', '--', 'learned/'], { encoding: 'utf8' }).trim(); }
   catch { return; }
-  if (!pending) return;
+  if (!pending || !waiting()) return;
   let user = '';
   try { user = fs.readFileSync(path.join(root, 'local', 'user.md'), 'utf8'); } catch {}
   const reason = /fold/i.test(user)
