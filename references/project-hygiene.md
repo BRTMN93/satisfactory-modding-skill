@@ -16,7 +16,7 @@ Each open item has a line `Passes when:` with three parts: scenario and save, a 
 ## 3. Coverage of layouts needs evidence that stays current
 
 - The list of popular layouts (tracks, flows, topologies) has at least two sources outside the project, and a table `layout → evidence (log file) → code it ran on → open items`.
-- After every change under the packaged paths, every earlier row of the run register is stale until re-run; the table's "code it ran on" column is the register's build commit (`references/test-discipline.md`, "One run per piece of evidence"). The table is an input of the release gate (`references/testing.md`).
+- A row of the run register is stale until re-run when the change touches a packaged file its scenario depends on according to the project's map file, or any packaged file when the project has no map or the file is outside it (`references/test-discipline.md`, "The release gate") **[?]**; the table's "code it ran on" column is the register's build commit (`references/test-discipline.md`, "One run per piece of evidence"). The table is an input of the release gate (`references/testing.md`).
 - "A popular layout is never out of scope" stays; being popular among players is the entry criterion and the user decides the list.
 
 ## 4. One map of saves, worlds and scenarios
