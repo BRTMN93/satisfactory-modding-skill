@@ -26,7 +26,8 @@ Part of the `satisfactory-modding` skill. Markers: no marker = verified in pract
   - A C++ mod waits for automated approval (about 1 to 3 minutes); a Blueprint-only mod is instant.
   - After the upload set Compatibility to `Works` for both branches. The API fields are `compatibility { EA EXP }`; SML shows `Works` for both. There is also a controller-compatibility field, default `Untested`.
   - The first changelog lines go to the Discord channel #mod-updates. Read the ficsit.app Content Policy. The help page has a `.uplugin` validator.
-  - An update is: bump `SemVersion` and `VersionName` (and `Version`), the SML dependency and `GameVersion`; never lower the version.
+  - An update is: bump `SemVersion` and `VersionName`, the SML dependency and `GameVersion`; never lower the version.
+  - **ficsit.app refuses a version whose `.uplugin` `"Version"` (the integer) differs from the major number of `"SemVersion"`.** Upload error: "failed to validate multi-target plugin: SemVer major version should match Version". A patch release (x.y.z → x.y.z+1) keeps `"Version"` as it was; only `SemVersion` and `VersionName` change. (2026-12-01, ficsit.app, SML 3.12.1)
   - Uploading new versions is blocked until the questions about network activity (transparency) and generative-AI use are answered.
   - **Tags** are set by moderators on the Edit Mod page; SMM filters by tag (all or any), although one docs page says it cannot.
   - **Prerelease:** SMM never installs a version such as `1.2.0-beta` by itself; a tester picks it under "Change version" (the left half locks the exact version, the right half means that version or newer). That makes a beta channel possible.
