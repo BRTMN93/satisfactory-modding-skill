@@ -70,6 +70,8 @@ Without numpy and Pillow, you can compare images and write PNG in pure Python (`
 
 **Reading the game's shipping DLL with `dumpbin`.** `dumpbin /exports <Game>\FactoryGame\Binaries\Win64\FactoryGameSteam-FactoryGame-Win64-Shipping.dll` lists the `FACTORYGAME_API` class members with their RVA, and `dumpbin /disasm` with the `.pdb` beside the DLL shows function names at call sites, which is enough to follow a native function the headers only declare. Run it from PowerShell (or cmd) with the MSVC tools on the path: Git Bash rewrites `/exports` and `/disasm` into paths. (2026-11-01, game 513885, MSVC 14.38)
 
+**A class declared `FACTORYGAME_API` exports every member function, private ones included, so one function can be disassembled without dumping the whole DLL.** Read the export table (a 50-line Python PE reader, or `dumpbin /exports`) for the decorated name, add the image base (`0x180000000` for `FactoryGameSteam-FactoryGame-Win64-Shipping.dll`) to its RVA and run `dumpbin /nologo /disasm /range:<va start>,<va end> <dll>` with the `.pdb` beside the DLL; the output names the function and its callees. A full `/disasm` of the 29 MB game DLL is not needed. Run it from PowerShell, since Git Bash rewrites `/disasm` into a path. Evidence: five scheduler functions of the train system disassembled this way on game 523335 in seconds. (2026-12-02, game 523335, MSVC 14.38)
+
 ## Git, GitHub and PowerShell traps
 
 **Git/GitHub**
