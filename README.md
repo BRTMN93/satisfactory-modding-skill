@@ -40,7 +40,7 @@ Verified on: base game changelist 513885 and SML 3.12.0, with part of the entrie
 
 They sit at the top of `SKILL.md`:
 
-1. **Closing with new inbox entries: tell the folding chat** (`fold the findings inbox`).
+1. **Closing the chat with new inbox entries: tell the folding chat** (`fold the findings inbox`).
 2. **A working chat never edits, commits or resets the skill's folder;** it only writes to `learned/`.
 
 Your own working conventions (silence while a run goes, model and effort for new chats, context limits) go in `local/user.md`; the skill reads it at the start. A handover of a long chat is a fresh session, never a fork (`references/project-hygiene.md`, section 8).
@@ -81,7 +81,7 @@ Do this if you mod across several chats at once (Claude Code desktop app, one co
 
 How the work splits afterwards:
 
-- **Working chats record.** Each has the evidence fresh, so it writes its entries to the inbox and, when done, sends the skill chat `fold the findings inbox`.
+- **Working chats record.** Each has the evidence fresh, so it writes its entries to the inbox and, when the chat closes (not earlier), sends the skill chat `fold the findings inbox`.
 - **The skill chat folds.** It moves entries into the reference files, runs `scripts/check-private.ps1`, reviews the diff and commits locally.
 - **Only that chat edits the skill,** so two chats never fold into the same files.
 - **Push and pull requests are your call,** and only in that chat.

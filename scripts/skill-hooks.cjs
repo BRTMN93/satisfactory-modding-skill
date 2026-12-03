@@ -1,6 +1,6 @@
 // Claude Code hooks that turn rules of this skill into barriers (references/learning.md, section 6).
 //   node skill-hooks.cjs guard  - PreToolUse: a working chat may write only learned/ and local/ in this skill's folder
-//   node skill-hooks.cjs stop   - Stop: a chat that started a test run has a watcher sub-agent; a chat that wrote to learned/ hands the inbox to folding
+//   node skill-hooks.cjs stop   - Stop: a chat that started a test run has a watcher sub-agent; a closing chat that wrote to learned/ hands the inbox to folding
 // A session whose working folder is this skill (the folding chat) is exempt. Any other folding session creates local/folding.lock first and deletes it at the end; a lock older than 6 h counts as absent.
 const fs = require('fs');
 const path = require('path');
@@ -82,6 +82,18 @@ function waiting() {
     fs.readFileSync(path.join(dir, f), 'utf8').split(/^## /m).some(s => !s.startsWith('Rule violations') && /^- /m.test(s)));
 }
 
+// The chat ran its closing step: a skill or slash command matching local/close-pattern.txt. Without the file the inbox check is off.
+function closing(lines) {
+  let re;
+  try { re = new RegExp(fs.readFileSync(path.join(root, 'local', 'close-pattern.txt'), 'utf8').trim() || '(?!)', 'i'); } catch { return false; }
+  return lines.some(line => {
+    const typed = line.match(/<command-name>[^a-z]?([a-z0-9_:.-]+)</i);
+    if (typed && re.test(typed[1])) return true;
+    if (!line.includes('"Skill"')) return false;
+    try { return JSON.parse(line).message.content.some(c => c.type === 'tool_use' && c.name === 'Skill' && re.test(c.input.skill || '')); } catch { return false; }
+  });
+}
+
 function stop(e) {
   if (e.stop_hook_active || !e.transcript_path) return;
   let wrote = false, sent = false, lines;
@@ -108,7 +120,7 @@ function stop(e) {
       if (isMsg && JSON.stringify(inp).includes('fold the findings inbox')) sent = true;
     }
   }
-  if (!wrote || sent) return;
+  if (!wrote || sent || !closing(lines)) return;
   let pending = '';
   try { pending = execFileSync('git', ['-C', root, 'status', '--porcelain', '--', 'learned/'], { encoding: 'utf8' }).trim(); }
   catch { return; }
