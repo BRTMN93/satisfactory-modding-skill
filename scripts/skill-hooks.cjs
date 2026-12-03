@@ -27,7 +27,9 @@ function guard(e) {
   // Bash and PowerShell: block git commands that change the skill's repository, and shell writes into its tracked folders.
   // Heuristic: it reads the command text only, so the skill's folder name or the .claude/skills path must appear in it.
   const cmd = i.command || '';
-  if (!/satisfactory-modding|\.claude[\\/]+skills/i.test(cmd)) return;
+  // Paths into another named skill (a project's .claude/skills/<name>) are not this skill.
+  const own = cmd.replace(/\.claude[\\/]+skills[\\/]+(?!satisfactory-modding)[\w-]+/gi, '');
+  if (!/satisfactory-modding|\.claude[\\/]+skills/i.test(own)) return;
   const gitWrite = /\bgit\b[^|;&\n]*\b(commit|reset|checkout|restore|rebase|merge|push|pull|stash|clean|add|rm|mv|tag|switch|apply|am|cherry-pick|revert)\b/.test(cmd);
   if (gitWrite) {
     deny('git commands that change the satisfactory-modding skill repository run only in a folding session (references/learning.md, section 4).');
