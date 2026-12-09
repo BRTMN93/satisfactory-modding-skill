@@ -30,6 +30,7 @@ Contents: SML: modules and lifecycle; Root module setup; SML: hooks; Hook handle
 - `CONSTRUCTION`: your own state and subsystems. The instance config is not registered yet.
 - `INITIALIZATION`: content registration, reading the config.
 - `POST_INITIALIZATION`: things that depend on other mods, installing hooks.
+- Two mods of one author can agree on "who acts first in this game process" with a process environment variable: `FPlatformMisc::GetEnvironmentVariable(TEXT("<MARKER>"))` empty means free, `FPlatformMisc::SetEnvironmentVar(TEXT("<MARKER>"), TEXT("<Mod>"))` claims it, and the other mod reads the claim in the same process (both run their check on the game thread, so read and write do not interleave). Setting it to an empty string makes it read as empty again. Treat the value as untrusted (it can be inherited from a parent process and is passed on to child processes): compare it with a fixed list and never write an unknown value to the log as is, since a line break in it can fake a log line. Evidence: a packaged test run set the marker to another mod's reference and the mod skipped its check ("another mod of the author (<Mod B>) asks"); with a value not on the list it claimed the marker ("marker '<Mod A>'"). (2026-12-09, game 523335, SML 3.12.1)
 
 ## Root module setup
 
