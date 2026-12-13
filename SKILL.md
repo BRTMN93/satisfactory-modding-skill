@@ -39,12 +39,12 @@ This file holds the rules and procedures needed in almost every modding task. Re
 | Modules, lifecycle, hooks | `references/sml-api.md` |
 | Config, subsystems, RCO, commands | `references/sml-config-networking.md`, `references/sml-networking-commands.md` |
 | Content registration (schematics, recipes, tags, resource sink points), session settings | `references/sml-content-sessions.md` |
-| Buildables (actors and lightweight), factories, saves, managers, map; holograms, power, inventories, crates, painting, icons, custom levels, ADA, audio | `references/game-classes.md`, `references/game-systems.md` |
+| Buildables (actors and lightweight), factories, saves, managers, map; holograms, power, inventories, crates, painting, icons, custom levels, ADA, audio | `references/game-classes.md`, `references/game-classes-saves.md`, `references/game-systems.md` |
 | Packaging, installing, SMM, logs, crashes, VRAM | `references/build-install-debug.md`, `references/debug-logs-crashes.md` |
-| Lessons from mistakes, UE5Coro coroutines, compiler errors | `references/patterns-and-pitfalls.md`, `references/coroutines-compiler.md` |
+| Lessons from mistakes, UE5Coro coroutines, compiler errors | `references/patterns-and-pitfalls.md`, `references/patterns-uobject-frametime.md`, `references/coroutines-compiler.md` |
 | UI injection into game windows, widget hooks from C++, popups, searchable lists; key binds and texts of a mod | `references/ui.md`, `references/ui-popups.md`, `references/ui-keybinds-texts.md` |
 | Client, dedicated server, RPC, version compatibility | `references/multiplayer.md` |
-| Tests, launching the game into a save, test mode, release checklist; launch arguments (`-Multiprocess`, `-ExecCmds`, `-RenderOffScreen`) | `references/testing.md`, `references/testing-environment.md` |
+| Tests, launching the game into a save, test mode, release checklist; launch arguments (`-Multiprocess`, `-ExecCmds`, `-RenderOffScreen`) | `references/testing.md`, `references/testing-launch-args.md`, `references/testing-environment.md`, `references/testing-fixed-step.md` |
 | Automated test runs: watchers (`scripts/watch-run.sh`), series, queues, sub-agents | `references/test-automation.md`, `references/test-queues.md` |
 | Working conventions for a series of tests: announcing, results file for long series, run register (no duplicate runs), backlog, review, models per job | `references/test-discipline.md` |
 | ficsit.app, licences, pull requests to other people's mods | `references/publishing.md` |

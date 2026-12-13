@@ -41,7 +41,7 @@ Part of the `satisfactory-modding` skill. Markers: no marker = verified in pract
 
 ## The UHT pointer setting
 
-- **[source]** docs.ficsit.app (update guide 3.12) shows `[UnrealHeaderTool] NonEngineNativePointerMemberBehavior=Disallow` without saying in which file; see `references/patterns-and-pitfalls.md`, item 35. (2026-10-24, game 513885, SML 3.12.0, docs.ficsit.app)
+- **[source]** docs.ficsit.app (update guide 3.12) shows `[UnrealHeaderTool] NonEngineNativePointerMemberBehavior=Disallow` without saying in which file; see `references/patterns-uobject-frametime.md`, item 35. (2026-10-24, game 513885, SML 3.12.0, docs.ficsit.app)
 
 ## Game API changes seen in the 3.10 to 3.12 guides
 
