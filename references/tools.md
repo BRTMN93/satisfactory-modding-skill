@@ -45,6 +45,7 @@ n = f(data[8:8+comp], comp, out, raw, 1, 0, 0, None, 0, None, None, None, 0, 3) 
 Without numpy and Pillow, you can compare images and write PNG in pure Python (`zlib` + `struct`). Comparing two 8K images takes about 24 s.
 
 **Searching for names in Blueprint assets:** extract from the `.uasset` bytes the strings matching `[\x20-\x7e]{5,}`, because `strings.exe` is not available by default.
+- **A blueprint (`.sbp` + `.sbpcfg` in `%LOCALAPPDATA%\FactoryGame\Saved\SaveGames\blueprints\<name>\`) can be read and written with the npm package `@etothepii/satisfactory-file-parser` (v4.1.2): `Parser.ParseBlueprintFiles(name, sbp, sbpcfg)` and `Parser.WriteBlueprintFiles(bp, onHeader, onChunk)`; the cfg comes back as `res.configFileBinary`.** Evidence: parsed the existing balancer blueprints (save versions 34-60) and wrote a new one that re-parses with 0 dangling or asymmetric `mConnectedComponent` links (2026-12-15, game CL 520140; not yet loaded in the game, so placing it is untested).
 
 ## Blueprints without the editor window
 
