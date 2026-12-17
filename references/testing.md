@@ -22,6 +22,7 @@ Launch arguments and console options of a test run: `references/testing-launch-a
 - Check rendering changes by comparing images pixel by pixel (old and new build, same save).
 
 - **A test save built under another mod profile loses buildables when it is re-saved without those mods.** Track pieces and a conveyor lift were missing after a save was loaded and saved again in a profile with only SML. The save's session settings still carried the other profile's mod settings (`SessionSettings=...<OtherMod>.<Setting>=...` in `LogGameMode: ProcessServerTravel`). Build and change test saves only in the test profile, and after every change check them in the game, for example with one full lap of a test train. (2026-10-02, game 502094, SML 3.12.0)
+- **[?] A screenshot requested with the UI hides a one-frame layout fault from a check in the same frame.** With `FScreenshotRequest::RequestScreenshot(Name, true, false)` the picture showed rows without a size, while a test that read `GetCachedGeometry()` at the end of that frame saw them laid out correctly; the same check without a screenshot caught the fault. Likely cause, not read in the engine's code: the capture draws the window once more, so the second drawing measures the new widgets. Check the geometry and take the picture in separate switches. (2026-12-17, game 588266, SML 3.12.1)
 
 ## Launching the game for tests
 
