@@ -78,6 +78,8 @@ Without numpy and Pillow, you can compare images and write PNG in pure Python (`
 
 - **Python's `pefile` silently returned only part of the export table of the game's `FactoryGame` DLL.** It gave 8312 symbols while the table has 51081 names, also with `pefile.MAX_SYMBOL_EXPORT_COUNT = 400000`, so a lookup by mangled name found nothing and gave no error. Reading the export directory by hand from `get_memory_mapped_image()` (number of names at +24, the three table addresses at +28, +32 and +36) finds them all; function ends come from the exception directory (`.pdata`), and `capstone` disassembles them. (2026-12-17, game 588266)
 
+- **The game's machine code answers what the empty `.cpp` stubs cannot.** The Steam build ships its PDB files next to the DLLs: `dbghelp.dll` (`SymLoadModuleExW`, `SymEnumSymbolsW`) gives a function's address and size from `<Class>::<Function>`, `dumpbin /disasm:nobytes /range:<from>,<to>` prints it with the called functions by name. A few seconds per function; the calls and the offsets in the header order are enough to see which checks a function makes, what it writes and whom it calls. Virtual calls show only as offsets. (2026-12-22, game 588266, SML 3.12.1)
+
 ## Git, GitHub and PowerShell traps
 
 **Git/GitHub**
