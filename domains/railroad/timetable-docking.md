@@ -1,8 +1,8 @@
 # Railways: timetable and docking
 
-Part of the `satisfactory-modding` skill, railroad domain (index: `domains/railroad/README.md`). Markers: no marker = verified in practice, **[source]** = read from SML or game code, not tested, **[?]** = uncertain. Replace the parts in `<...>` with your own.
+Part of the `satisfactory-modding` skill, railroad domain (index: `domains/railroad/README.md`). Markers: no marker = verified in practice, **[source]** = read from SML or game code, not tested, **[?]** = uncertain. Replace the parts in `<...>` with your own. Docking rule sets and item filters: `domains/railroad/docking-rule-sets.md`.
 
-Contents: Timetable and docking; Docking rules in practice; Timeline of a docking; Belts and pipes while the platform waits; Phase timer, crane and multi-platform stations; Docking rule sets and item filters
+Contents: Timetable and docking; Docking rules in practice; Timeline of a docking; Belts and pipes while the platform waits; Phase timer, crane and multi-platform stations
 
 ## Timetable and docking
 
@@ -73,26 +73,3 @@ Measured on a freight platform with one wagon (3200 iron ore, platform 4800), ru
 - **`CancelDockingSequence()` on all platforms in `ETPDS_WaitingToStart` ends the docking of the whole train in the next frame;** with a single stop in its timetable the train docked again 2 s later. (2026-12-26, game 588266, SML 3.12.1)
 - **A save in the middle of unloading is loaded with the unloading finished at once:** in the first factory tick the wagons are still full and `TDS_Docked`, right after that all of their cargo is on the platforms. Code that acts from the first factory tick can still take cargo back; about 1 s later 3 items were already on the belt. (2026-12-26, game 588266, SML 3.12.1)
 - **Two items on one platform:** room counts by slot (empty slots times the stack size plus the rest of started stacks of the same item, the same number `AddStack` takes), a platform full of one item takes nothing of another, and the train still leaves after the normal 23.9 s with the rest on board. The belt gets the items slot after slot, not in turns. (2026-12-26, game 588266, SML 3.12.1)
-## Docking rule sets and item filters
-
-- **"Wait until full":** `TDD_FullyLoadUnload` + `IsDurationAndRule = true` + `DockForDuration = 0`.
-  - Loading with 1000 ore on the platform: the train stayed in `ETPDS_WaitForTransferCondition` for 45 s. Once the platform held a wagon's worth, it loaded 3200 in one 27 s step.
-  - Unloading: it waits until the platform has **room for the whole wagon**. With 4000 on the platform it waited 120 s while the output belt drained it to 1598, then unloaded 3200 at once. It never unloads part of a wagon.
-- **The game default** (`TDD_FullyLoadUnload`, `DockForDuration = 15`, `IsDurationAndRule = false`) means "full **or** 15 s":
-  - with 1000 ore it loaded what was on the platform at the end of the 27 s phase (2182, because the input belt kept feeding **[?]** most likely before the phase began, since belts stand still in it, see above) and left after 29.6 s,
-  - at a full unloading platform it waited 2.5 s + 12.5 s idle and left after 15.0 s with the wagon untouched.
-- `TDD_FullyLoadUnload` with `DockForDuration = 0` and `IsDurationAndRule = false` ("full or 0 s") behaves like load once: it loaded 1000 and left after 29.6 s.
-- **Items the filter blocks:** a wagon with 1600 ore and 1600 coal stopped at a full unload that unloads only ore.
-  - The ore went out in one 27 s step. Then the train stayed docked in `ETPDS_IdleWaitForTime` indefinitely, because the coal can never leave.
-  - With `IgnoreFullLoadUnloadIfTransferBlockedByFilters = true` it unloaded the ore and left after 27.0 s.
-- **[source]** Empty `LoadFilterDescriptors` and `UnloadFilterDescriptors` (`FGTrainDockingRules.h:36,39`) mean no filter: every item moves. A stop where a train should only stand needs `UFGNoneDescriptor` in both lists. Found in a code review; the scenarios' stand stops set both. (2026-10-04, game 502094)
-- **The "nothing" filter**, `UFGNoneDescriptor::StaticClass()` (`FGNoneDescriptor.h`) as the only load filter:
-  - With `TDD_LoadUnloadOnce` the train docks and the docking ends in the same frame: `TDS_Docked` and `TDS_None` together, nothing moved. Turning the autopilot off inside the `TDS_Docked` handler leaves the train parked at the station (`TS_Parked`, 0 m moved).
-  - With `TDD_FullyLoadUnload` + `IsDurationAndRule = true` it never ends. The platform stays in `ETPDS_WaitForTransferCondition` with `IsFullLoad() == 0`.
-  - **Exception:** a stop with "fully load/unload AND 0 s" and the "nothing" filter holds a locomotive-plus-wagon train docked for good. It ended at once for a train of two locomotives and two wagons at a station with one freight platform: `TDS_ReadyToDock`, `TDS_Docked` and `TDS_None` came in the same tick.
-    - **[?]** The likely reason is that none of its wagons stands on a platform there (the second locomotive takes the only platform, see "Which vehicle stands on which platform"), so the station has nothing to wait for. Not checked further.
-    - A test that needs a train stuck in a docking has to pick a train whose wagon really stands on a platform.
-- **"None" in the Stop Settings filter list is `Desc_None_C`, not `UFGNoneDescriptor::StaticClass()`.** A mod that writes the native class as its "nothing" filter and later compares the filter with `==` does not recognise the same choice made in the window; compare with `IsChildOf(UFGNoneDescriptor::StaticClass())` when both should count. **[?]** `IsChildOf` was not tested here, the parent of `Desc_None_C` was not read. Evidence: the filter read back as `Desc_None_C` after picking "None" in the window. (2026-12-24, game 588266, SML 3.12.1)
-- **[source]** FicsIt-Networks exposes the same timetable API in Lua.
-- A test can play a consumer on an unloading Freight Platform by taking items out of its inventory with `UFGInventoryComponent::Remove(ItemClass, Num)` a few times a second: a sampler that reads the platform's amount once a second measures it as a steady outflow, on top of what the belt takes. Measured: 900 a minute removed in 0.5 s steps (15 at a time) plus a 120 a minute belt gave a reading of `1020.0/min` after 30 s. Useful when the layout has no factory that consumes fast enough for a test. (2026-10-12, game 502094, SML 3.12.0)
-- **The train window's Stop Settings cannot set `IgnoreFullLoadUnloadIfTransferBlockedByFilters`, and editing a stop there resets it to `false`.** The window has the full/once list, the "and"/"or" button, "wait for (seconds)" (0 is accepted) and the Load Only / Unload Only filters, and no control for this field. A stop written from code with the field `true` read back `ignore blocked 0` after its load filter was changed in the window and saved with "Save Changes"; a stop of the same timetable that was not touched kept `ignore blocked 1`, and so did the remaining stop of another train after a different stop was removed. So this field tells a stop written by a mod from one the player set up or edited, but not from a mod's own stops in a timetable from which the player only removed some. Reordering stops was not tested. Evidence: `definition 1, duration 0.000, and 1, ignore blocked 0, load [Desc_CircuitBoardHighSpeed_C]`, read from the timetable after real mouse clicks in the window. (2026-12-24, game 588266, SML 3.12.1)

@@ -23,7 +23,7 @@ Symptom or question, then the files to open first (in order):
 | Open when the mod deals with | File |
 |---|---|
 | Where to get data (subsystem, stations, trains, platforms, cargo), events available without hooks | `domains/railroad/data-events.md` |
-| Timetables, docking rules in practice | `domains/railroad/timetable-docking.md` |
+| Timetables, docking rules in practice | `domains/railroad/timetable-docking.md`, `domains/railroad/docking-rule-sets.md` |
 | Cargo platform phase timers and cranes, power cut, "fully load" that never fills, docking after a save load and on a client | `domains/railroad/docking-phase-crane.md` |
 | Driving a train through its timetable (stops, errors, held trains) | `domains/railroad/driving-timetable.md` |
 | The game's route search, route graph and costs | `domains/railroad/route-search.md` |
