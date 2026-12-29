@@ -151,5 +151,6 @@ Create a `local/` folder in the skill (git ignores it):
 
 - [BRTMN93](https://github.com/BRTMN93): author and maintainer.
 - [Claude](https://claude.com/claude-code) (Anthropic): co-author. Wrote and folded most of the findings, the procedures in `references/learning.md` and the scripts, working in the author's sessions.
+- [josh-tf](https://github.com/josh-tf) (Josh Bowden): findings on fluids, belts, machines, drones and storage ([pull request 2](https://github.com/BRTMN93/satisfactory-modding-skill/pull/2)), which opened the `fluids` domain.
 
 Everyone whose findings are merged is thanked in the commit text. Commits made with Claude carry a `Co-Authored-By` trailer. GitHub's contributor list counts commit authors only.
