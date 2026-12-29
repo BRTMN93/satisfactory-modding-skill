@@ -60,6 +60,7 @@ This file holds the rules and procedures needed in almost every modding task. Re
 |---|---|---|
 | railroad | `domains/railroad/` | trains, timetables, stations, platforms, tracks, signals, blocks, routes |
 | rendering | `domains/rendering/` | drawing into textures: render targets, FCanvas, batches, PNG export (maps, charts, previews) |
+| fluids | `domains/fluids/` | pipes, pumps, junctions, fluid boxes, flow limits, fluid buffers and their pipe ports |
 
 `learned/findings.md` holds the core findings that are not folded into the references yet, and `learned/<domain>.md` those of a domain. Check the core inbox and the inbox of every domain the task touches, when a topic comes up.
 
