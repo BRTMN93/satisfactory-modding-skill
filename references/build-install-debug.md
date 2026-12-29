@@ -16,6 +16,7 @@ Alpakit in the editor is only a wrapper around RunUAT `PackagePlugin`. Calling i
 **Flags**
 - Without `-Target` it builds both targets, `FactoryGameEGS` and `FactoryGameSteam`. `-Target=FactoryGameSteam` halves local test time.
 - Servers: `-server -serverplatform=Win64+Linux`. Linux needs the toolchain from `references/setup.md`, "Linux toolchain".
+- **A mod with a new C++ module, or with changed `Modules` in its `.uplugin`, needs the editor compiled before it is packaged** (`Build.bat FactoryEditor Win64 Development -Project=<Project>/FactoryGame.uproject`). Packaging cooks with the editor, which loads every module of the mod and stops when the DLL of the new one is missing. The same holds in another checkout that gets the module by a merge. (2026-12-29, game 588266, SML 3.12.1)
 
 ## Shipping checks and times
 
