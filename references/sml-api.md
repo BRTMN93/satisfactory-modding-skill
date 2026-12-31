@@ -122,6 +122,7 @@ Header: `#include "Patching/NativeHookManager.h"`. All macros return `FDelegateH
 - The first line of the handler filters to *your* object, and in all other cases passes the call through `Scope(...)`.
 - Real example: a global hook on `FCanvas::GetBatchedElements` replaced the draw batches of *all* canvases in the game. After a few save loads the game used 16 GB of VRAM.
 - Null out pointers to your own objects that you compare against in the hook after use.
+- Swapping a `UFunction`'s native pointer (`SetNativeFunc`) only catches calls that go through reflection (delegates, Blueprint). `UFGBuildGunStateBuild::OnClearanceDetectorAdded` calls `BeginClearanceDetectorOverlap` directly in C++ for everything already in range, so such a swap missed those markers. Check the callers in the game DLL before choosing: `dumpbin -disasm:nobytes <FactoryGame dll>` (the game ships the PDB; 10 s, 3.9M lines) and filter the `call`/`jmp` lines for the symbol. (2026-12-30, game 588266, SML 3.12.1)
 
 ## Delegates and verified hook targets
 
