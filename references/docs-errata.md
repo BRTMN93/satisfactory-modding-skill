@@ -19,8 +19,8 @@ Part of the `satisfactory-modding` skill. docs.ficsit.app "latest" was partly wr
 
 - **Abstract Instance**: docs say `AAbstractInstanceManager::Get(World)`, `FInstanceHandle*` handles and `RemoveInstances(..., bEmptyHandleArray)`; the SML 3.12 form is in `references/game-classes.md`. **[source]**
 - **Clipboard**: docs say `GetClipboardSettingsClass`, which does not exist; the SML 3.12 form is in `references/game-systems.md`. **[source]**
-- **Holograms**: docs give other build-mode signatures and `hitResult.Actor.Get()` (does not compile on UE 5.6); the SML 3.12 form is in `references/game-systems.md`. **[source]**
-- **Holograms, `IsValidHitResult`**: the docs and the header comment disagree on what false means; undecided, no `.cpp`; see `references/game-systems.md`. **[?]**
+- **Holograms**: docs give other build-mode signatures and `hitResult.Actor.Get()` (does not compile on UE 5.6); the SML 3.12 form is in `references/game-systems-holograms.md`. **[source]**
+- **Holograms, `IsValidHitResult`**: the docs and the header comment disagree on what false means; undecided, no `.cpp`; see `references/game-systems-holograms.md`. **[?]**
 - **Enhanced Input**: docs say `AFGPlayerController::SetMappingContextBound`, a "Parent Context" field on `UFGInputMappingContext` and `GetKeyNameForActionSimple`; none exists in game 513885. The SML 3.12 form is in `references/ui.md`. **[source]**
 - **Conditional Replication**: docs leave out the owner's `FFGConditionalPropertyReplicator` member and `IsPropertyRelevantForConnection`, and advise against marking the inventory pointer `SaveGame`, which the game does; see `references/multiplayer.md`. **[source]**
 - **Crafting**: docs show the editor labels ("M Manufacturing Duration"), not the C++ names; the SML 3.12 form is in `references/game-systems.md`. **[source]**

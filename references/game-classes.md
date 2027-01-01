@@ -1,6 +1,6 @@
 # Game classes and data
 
-Part of the `satisfactory-modding` skill. Markers: no marker = verified in practice, **[source]** = read from SML or game code, not tested, **[?]** = uncertain. Replace the parts in `<...>` with your own. Game systems beyond buildables, factories, saves, managers and the map (holograms, crates, power, painting, icons, levels, messages, audio) are in `references/game-systems.md`; saves and what changes between save and load are in `references/game-classes-saves.md`. Factories, inventories, belts and splitters, and the game's delegates: `references/game-classes-factories.md`.
+Part of the `satisfactory-modding` skill. Markers: no marker = verified in practice, **[source]** = read from SML or game code, not tested, **[?]** = uncertain. Replace the parts in `<...>` with your own. Game systems beyond buildables, factories, saves, managers and the map (crates, power, painting, icons, levels, messages, audio) are in `references/game-systems.md`, holograms in `references/game-systems-holograms.md`; saves and what changes between save and load are in `references/game-classes-saves.md`. Factories, inventories, belts and splitters, and the game's delegates: `references/game-classes-factories.md`.
 
 ## Useful game classes
 
